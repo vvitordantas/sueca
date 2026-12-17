@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#3b2414">
+  <meta name="description" content="Jogo de cartas Sueca: você e seu parceiro contra dois adversários.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Sueca">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icones/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+  <title>Sueca</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header class="placar">
+    <h1>Sueca</h1>
+    <div class="jogos">
+      <span class="dupla nos">Nós <strong id="jogos-nos">0</strong></span>
+      <span class="sep">×</span>
+      <span class="dupla eles"><strong id="jogos-eles">0</strong> Eles</span>
+      <span class="meta">jogos · vence quem fizer 4</span>
+    </div>
+    <div class="info">
+      <span>Pontos na mão: <strong id="pontos-nos">0</strong> × <strong id="pontos-eles">0</strong></span>
+      <span>Trunfo: <span id="trunfo" class="trunfo"></span></span>
+    </div>
+  </header>
+
+  <main class="mesa">
+    <div class="assento norte" data-jogador="2">
+      <div class="nome">Parceiro <span class="dador-marca"></span></div>
+      <div class="mao costas" id="mao-2"></div>
+    </div>
+    <div class="assento oeste" data-jogador="3">
+      <div class="nome">Oeste <span class="dador-marca"></span></div>
+      <div class="mao costas vertical" id="mao-3"></div>
+    </div>
+    <div class="assento leste" data-jogador="1">
+      <div class="nome">Leste <span class="dador-marca"></span></div>
+      <div class="mao costas vertical" id="mao-1"></div>
+    </div>
+
+    <div class="centro">
+      <div class="vaza" id="vaza">
+        <div class="slot s0"></div>
+        <div class="slot s1"></div>
+        <div class="slot s2"></div>
+        <div class="slot s3"></div>
+      </div>
+      <p class="mensagem" id="mensagem"></p>
+    </div>
+
+    <div class="assento sul" data-jogador="0">
+      <div class="mao jogador" id="mao-0"></div>
+      <div class="nome">Você <span class="dador-marca"></span></div>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <button id="btn-ultima" type="button">Ver última vaza</button>
+    <button id="btn-regras" type="button">Regras</button>
+    <button id="btn-nova" type="button">Nova partida</button>
+    <button id="btn-instalar" type="button" class="destaque" hidden>Instalar app</button>
+  </footer>
+
+  <dialog id="dlg-resultado">
+    <h2 id="res-titulo"></h2>
+    <p id="res-texto"></p>
+    <button id="res-botao" type="button"></button>
+  </dialog>
+
+  <dialog id="dlg-ultima">
+    <h2>Última vaza</h2>
+    <div class="ultima" id="ultima-cartas"></div>
+    <p id="ultima-texto"></p>
+    <button type="button" data-fechar>Fechar</button>
+  </dialog>
+
+  <dialog id="dlg-regras">
+    <h2>Regras da Sueca</h2>
+    <ul>
+      <li>4 jogadores em duplas: você e o parceiro (à sua frente) contra Leste e Oeste.</li>
+      <li>Baralho de 40 cartas (sem 8, 9 e 10). Cada um recebe 10.</li>
+      <li>A última carta do dador define o <strong>trunfo</strong>.</li>
+      <li>Força das cartas: Ás, 7, Rei, Valete, Dama, 6, 5, 4, 3, 2.</li>
+      <li>Pontos: Ás 11, 7 vale 10, Rei 4, Valete 3, Dama 2. Total: 120.</li>
+      <li>É obrigatório seguir o naipe puxado. Sem ele, pode jogar qualquer carta, inclusive trunfo.</li>
+      <li>Ganha a vaza o trunfo mais alto ou, sem trunfo, a carta mais alta do naipe puxado.</li>
+      <li>61 a 90 pontos vale 1 jogo; 91 a 119 (capote) vale 2; 120 (bandeira) vale 4. 60 a 60 é empate.</li>
+      <li>Vence a partida a primeira dupla a somar 4 jogos.</li>
+    </ul>
+    <button type="button" data-fechar>Fechar</button>
+  </dialog>
+
+  <dialog id="dlg-instalar">
+    <h2>Instalar no iPhone ou iPad</h2>
+    <ol>
+      <li>Abra este jogo no <strong>Safari</strong>.</li>
+      <li>Toque em <strong>Compartilhar</strong> (o quadrado com a seta para cima).</li>
+      <li>Escolha <strong>Adicionar à Tela de Início</strong> e toque em <strong>Adicionar</strong>.</li>
+    </ol>
+    <button type="button" data-fechar>Entendi</button>
+  </dialog>
+
+  <script src="js/regras.js"></script>
+  <script src="js/bots.js"></script>
+  <script src="js/jogo.js"></script>
+  <script src="js/instalar.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="feltro" cx="50%" cy="45%" r="70%">
+      <stop offset="0" stop-color="#1f7a4a"/>
+      <stop offset="1" stop-color="#0f4529"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#feltro)"/>
+  <g transform="rotate(-12 256 256)">
+    <rect x="150" y="130" width="170" height="240" rx="18" fill="#fffdf7" stroke="#e8c25a" stroke-width="6"/>
+    <text x="190" y="205" font-family="Georgia, serif" font-size="64" text-anchor="middle" fill="#1d1d1f">♠</text>
+  </g>
+  <g transform="rotate(12 256 256)">
+    <rect x="200" y="140" width="170" height="240" rx="18" fill="#fffdf7" stroke="#e8c25a" stroke-width="6"/>
+    <text x="285" y="310" font-family="Georgia, serif" font-size="150" text-anchor="middle" fill="#c0262d">♥</text>
+  </g>
+</svg>
